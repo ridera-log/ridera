@@ -51,4 +51,7 @@ export const products: Product[] = [
   item('office-relocation-kit', 'Office Relocation Kit', 'Packing supplies bundled for moving desks, files and equipment.', 45000, 'Per kit'),
 ]
 
+// Flat delivery fee in naira. Placeholder - confirm before launch.
+export const DELIVERY_FEE = 3500
+
 export const formatNaira = (amount: number) => `₦${amount.toLocaleString('en-NG')}`
