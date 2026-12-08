@@ -24,7 +24,7 @@ export const categories: Category[] = [
   { id: 'business-office', name: 'Business & Office' },
 ]
 
-const image = (id: string) => `/store-images/${id}.svg`
+const image = (id: string) => `/store-images/${id}.jpg`
 
 const item = (id: string, name: string, description: string, price: number, unit: string): Product => ({
   id,
