@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Transparent Packaging Tape placeholder">
+  <rect width="400" height="300" fill="#e8f0f9"/>
+  <g fill="none" stroke="#3673B6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M200 70l66 33v70l-66 33-66-33v-70z"/><path d="M134 103l66 33 66-33M200 136v70M167 86l66 34"/>
+  </g>
+  <text x="200" y="248" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600" fill="#1f3d5c">Transparent Packaging Tape</text>
+  <text x="200" y="272" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#5b7690">Photo coming soon</text>
+</svg>

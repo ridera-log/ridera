@@ -19,6 +19,9 @@ import QuoteDashboard from './components/QuoteDashboard.tsx'
 import QuoteDetails from './components/QuoteDetails.tsx'
 import SocialLinksPage from './components/SocialLinksPage.tsx'
 import PhoneNumbersPage from './components/PhoneNumbersPage'
+import Store from './components/Store.tsx'
+import Cart from './components/Cart.tsx'
+import { CartProvider } from './hooks/useCart.tsx'
 
 function MarketingLayout(): React.ReactElement {
   const location = useLocation()
@@ -126,6 +129,7 @@ function App(): React.ReactElement {
 
   return (
     <ThemeProvider>
+    <CartProvider>
       <Routes>
         <Route element={<MarketingLayout />}>
           <Route path="/" element={<HomePage />} />
@@ -133,6 +137,8 @@ function App(): React.ReactElement {
           <Route path="/about" element={<About />} />
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/community" element={<Community />} />
+          <Route path="/store" element={<Store />} />
+          <Route path="/cart" element={<Cart />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPostRoute />} />
         </Route>
@@ -193,6 +199,7 @@ function App(): React.ReactElement {
           </a>
         )}
 
+    </CartProvider>
     </ThemeProvider>
   )
 }
