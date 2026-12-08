@@ -59,9 +59,11 @@ const Store: FC = () => {
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">Everything you need to pack, move and settle in.</p>
         </div>
 
-        {/* One row that scrolls sideways when the screen is too narrow. */}
-        <div className="-mx-4 mt-10 overflow-x-auto px-4 pb-2 lg:mx-0 lg:px-0">
-          <div className="mx-auto flex w-max gap-3" role="group" aria-label="Product categories">
+        <h2 id="store-categories" className="mt-10 text-lg font-bold text-gray-900 dark:text-white">Categories</h2>
+
+        {/* One row that swipes sideways when the screen is too narrow, with the scrollbar hidden. */}
+        <div className="-mx-4 mt-3 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:px-0">
+          <div className="flex w-max gap-3" role="group" aria-labelledby="store-categories">
             {categories.map((item) => (
               <button
                 key={item.id}
@@ -80,7 +82,7 @@ const Store: FC = () => {
           </div>
         </div>
 
-        <h2 className="mt-12 text-2xl font-bold text-gray-900 dark:text-white">{category.name}</h2>
+        <h2 className="mt-10 text-2xl font-bold text-gray-900 dark:text-white">{category.name}</h2>
 
         {visibleProducts.length > 0 ? (
           <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
