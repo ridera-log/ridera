@@ -1,7 +1,7 @@
 import { FC, FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../hooks/useCart'
-import { formatNaira } from '../data/products'
+import { formatNaira, DELIVERY_FEE } from '../data/products'
 import CartIcon from './CartIcon'
 
 const inputClass =
@@ -20,16 +20,17 @@ const fields = [
 type Customer = Record<(typeof fields)[number]['name'], string>
 
 const Cart: FC = () => {
-  const { lines, count, total, setQuantity, clearCart } = useCart()
+  const { lines, count, total: subtotal, setQuantity, clearCart } = useCart()
+  const total = subtotal + DELIVERY_FEE
   const [customer, setCustomer] = useState<Customer>({ fullName: '', email: '', phone: '', address: '' })
   const [notice, setNotice] = useState('')
 
   function handleCheckout(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    // PAYSTACK: start the payment here using `customer`, `lines` and `total`.
+    // PAYSTACK: start the payment here using `customer`, `lines` and `total` (includes delivery).
     // - Paystack amounts are in kobo: total * 100
-    // - Have your backend recalculate the amount from product ids and verify the
+    // - Have your backend recalculate the amount (items + delivery) from product ids and verify the
     //   payment. Prices sent from the browser can be edited by the buyer.
     // - Call clearCart() only after the backend confirms the payment.
     setNotice('Online payment is not available yet, so you have not been charged. Call 08136153906 to place your order.')
@@ -99,11 +100,18 @@ const Cart: FC = () => {
               <span>Items</span>
               <span>{count}</span>
             </div>
-            <div className="flex justify-between border-t border-gray-200 pt-4 text-lg font-bold text-gray-900 dark:border-gray-800 dark:text-white">
+            <div className="flex justify-between text-gray-600 dark:text-gray-400">
               <span>Subtotal</span>
+              <span>{formatNaira(subtotal)}</span>
+            </div>
+            <div className="flex justify-between text-gray-600 dark:text-gray-400">
+              <span>Delivery fee</span>
+              <span>{formatNaira(DELIVERY_FEE)}</span>
+            </div>
+            <div className="flex justify-between border-t border-gray-200 pt-4 text-lg font-bold text-gray-900 dark:border-gray-800 dark:text-white">
+              <span>Total</span>
               <span>{formatNaira(total)}</span>
             </div>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Delivery fee is not included.</p>
 
             {fields.map((field) => (
               <div key={field.name}>
