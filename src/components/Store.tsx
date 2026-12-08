@@ -4,12 +4,6 @@ import { categories, products, formatNaira, CategoryId, Product } from '../data/
 import { useCart } from '../hooks/useCart'
 import CartIcon from './CartIcon'
 
-const steps = [
-  { title: 'Pick your supplies', text: 'Choose single items or a ready-made kit.' },
-  { title: 'Add to cart', text: 'Set how many you need and see your subtotal.' },
-  { title: 'Place your order', text: 'Enter your delivery details at checkout.' },
-]
-
 const ProductCard: FC<{ product: Product }> = ({ product }) => {
   const { lines, addItem } = useCart()
   const quantity = lines.find((line) => line.product.id === product.id)?.quantity ?? 0
@@ -63,42 +57,27 @@ const Store: FC = () => {
             Ridera <span className="text-gradient">Store</span>
           </h1>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">Everything you need to pack, move and settle in.</p>
-          <p className="mt-3 text-sm text-gray-600 dark:text-gray-400 sm:text-base">
-            The Ridera Store is where you shop for your move. Start with cartons, wraps, tapes and ready-made moving
-            kits. Furniture, appliances, lifestyle and office products are coming soon.
-          </p>
         </div>
 
-        <ol className="mt-8 grid grid-cols-3 gap-2 sm:gap-6">
-          {steps.map((step, index) => (
-            <li key={step.title} className="flex flex-col items-center gap-2 rounded-2xl border border-gray-200 bg-white p-3 text-center dark:border-gray-800 dark:bg-gray-900 sm:flex-row sm:items-start sm:gap-3 sm:p-5 sm:text-left">
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-950 text-sm font-bold text-white">
-                {index + 1}
-              </span>
-              <div>
-                <h2 className="text-xs font-semibold text-gray-900 dark:text-white sm:text-base">{step.title}</h2>
-                <p className="mt-1 hidden text-sm text-gray-600 dark:text-gray-400 sm:block">{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-3" role="group" aria-label="Product categories">
-          {categories.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={item.id === activeCategory}
-              onClick={() => setActiveCategory(item.id)}
-              className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-                item.id === activeCategory
-                  ? 'border-primary-950 bg-primary-950 text-white'
-                  : 'border-gray-300 bg-white text-gray-700 hover:border-primary-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300'
-              }`}
-            >
-              {item.name}
-            </button>
-          ))}
+        {/* One row that scrolls sideways when the screen is too narrow. */}
+        <div className="-mx-4 mt-10 overflow-x-auto px-4 pb-2 lg:mx-0 lg:px-0">
+          <div className="mx-auto flex w-max gap-3" role="group" aria-label="Product categories">
+            {categories.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={item.id === activeCategory}
+                onClick={() => setActiveCategory(item.id)}
+                className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                  item.id === activeCategory
+                    ? 'border-primary-950 bg-primary-950 text-white'
+                    : 'border-gray-300 bg-white text-gray-700 hover:border-primary-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300'
+                }`}
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
         </div>
 
         <h2 className="mt-12 text-2xl font-bold text-gray-900 dark:text-white">{category.name}</h2>
