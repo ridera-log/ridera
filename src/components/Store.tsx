@@ -1,0 +1,113 @@
+import { FC, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { categories, products, formatNaira, CategoryId, Product } from '../data/products'
+import { useCart } from '../hooks/useCart'
+import CartIcon from './CartIcon'
+
+const ProductCard: FC<{ product: Product }> = ({ product }) => {
+  const { lines, addItem } = useCart()
+  const quantity = lines.find((line) => line.product.id === product.id)?.quantity ?? 0
+
+  return (
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:border-primary-200 hover:shadow-xl hover:shadow-primary-500/10 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-primary-800">
+      <img src={product.image} alt={product.name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
+        <h3 className="font-semibold text-gray-900 dark:text-white sm:text-lg">{product.name}</h3>
+        <p className="mt-1 flex-1 text-sm text-gray-600 dark:text-gray-400">{product.description}</p>
+        <p className="mt-3 text-xl font-bold text-primary-900 dark:text-primary-400 sm:text-2xl">{formatNaira(product.price)}</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">{product.unit}</p>
+        <button
+          type="button"
+          onClick={() => addItem(product.id)}
+          aria-label={`Add ${product.name} to cart`}
+          className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-primary-950 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-900"
+        >
+          <span aria-hidden="true">+</span> Add to cart
+        </button>
+        <p className="mt-2 h-4 text-center text-xs font-medium text-green-600 dark:text-green-400" aria-live="polite">
+          {quantity > 0 ? `${quantity} in cart` : ''}
+        </p>
+      </div>
+    </article>
+  )
+}
+
+const Store: FC = () => {
+  const [activeCategory, setActiveCategory] = useState<CategoryId>('moving-packaging')
+  const { count, total } = useCart()
+  const category = categories.find((item) => item.id === activeCategory)!
+  const visibleProducts = products.filter((product) => product.category === activeCategory)
+
+  return (
+    <section className="bg-gray-50 py-12 dark:bg-gray-950 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl lg:text-5xl">
+            Ridera <span className="text-gradient">Store</span>
+          </h1>
+          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">Everything you need to pack, move and settle in.</p>
+        </div>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-3" role="group" aria-label="Product categories">
+          {categories.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={item.id === activeCategory}
+              onClick={() => setActiveCategory(item.id)}
+              className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                item.id === activeCategory
+                  ? 'border-primary-950 bg-primary-950 text-white'
+                  : 'border-gray-300 bg-white text-gray-700 hover:border-primary-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300'
+              }`}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+
+        <h2 className="mt-12 text-2xl font-bold text-gray-900 dark:text-white">{category.name}</h2>
+
+        {visibleProducts.length > 0 ? (
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+            {visibleProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-6 rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-16 text-center dark:border-gray-700 dark:bg-gray-900">
+            <p className="text-2xl font-bold text-gray-900 dark:text-white">Coming soon</p>
+            <p className="mt-2 text-gray-600 dark:text-gray-400">We're stocking this category. Check back shortly.</p>
+          </div>
+        )}
+
+        {count > 0 && (
+          <Link
+            to="/cart"
+            className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-colors hover:border-primary-500 dark:border-gray-800 dark:bg-gray-900"
+          >
+            <span className="flex items-center gap-3 font-semibold text-gray-900 dark:text-white">
+              <CartIcon /> View cart ({count})
+            </span>
+            <span className="font-bold text-primary-900 dark:text-primary-400">{formatNaira(total)}</span>
+          </Link>
+        )}
+
+        <div className="mt-10 rounded-2xl bg-primary-950 p-6 text-white sm:p-10">
+          <h2 className="text-2xl font-bold sm:text-3xl">Planning a move?</h2>
+          <p className="mt-3 max-w-2xl text-white">
+            Get your packing materials and professional moving services from one trusted brand.
+          </p>
+          <Link
+            to="/#services"
+            className="mt-6 flex w-full justify-center rounded-full bg-accent-500 px-8 py-4 font-semibold text-white shadow-lg transition-colors hover:bg-accent-600 sm:inline-flex sm:w-auto"
+          >
+            Explore Ridera services
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default Store

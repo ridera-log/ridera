@@ -1,6 +1,8 @@
 import { useState, FC } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../hooks/useTheme'
+import { useCart } from '../hooks/useCart'
+import CartIcon from './CartIcon'
 
 interface NavLink {
   name: string
@@ -11,12 +13,14 @@ interface NavLink {
 const Header: FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
   const { isDark, toggleTheme } = useTheme()
+  const { count } = useCart()
   const location = useLocation()
   const isHomePage = location.pathname === '/'
   const toHomeSection = (hash: string) => (isHomePage ? hash : `/${hash}`)
 
   const navLinks: NavLink[] = [
     { name: 'Services', href: toHomeSection('#services'), isHash: true },
+    { name: 'Store', href: '/store' },
     { name: 'About Us', href: '/about' },
     { name: 'Earn With Ridera', href: '/earn' },
     { name: 'Community Work', href: '/community' },
@@ -34,7 +38,7 @@ const Header: FC = () => {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-7">
           {navLinks.map((link) => (
             link.isHash ? (
               <a
@@ -57,7 +61,7 @@ const Header: FC = () => {
         </div>
 
         {/* Right Side Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1 sm:gap-3">
           {/* Dark Mode Toggle */}
           <button
             onClick={toggleTheme}
@@ -75,8 +79,23 @@ const Header: FC = () => {
             )}
           </button>
 
+          {/* Cart */}
+          <Link
+            to="/cart"
+            onClick={() => setMobileMenuOpen(false)}
+            className="relative rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200"
+            aria-label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}
+          >
+            <CartIcon className="h-5 w-5" />
+            {count > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-accent-500 px-1 text-[11px] font-bold text-white">
+                {count > 99 ? '99+' : count}
+              </span>
+            )}
+          </Link>
+
           {/* Phone Number (Desktop) */}
-          <a href="tel:+2348136153906" className="hidden items-center gap-2 text-sm font-medium text-gray-700 transition-colors hover:text-primary-500 dark:text-gray-300 lg:flex">
+          <a href="tel:+2348136153906" className="hidden items-center gap-2 text-sm font-medium text-gray-700 transition-colors hover:text-primary-500 dark:text-gray-300 xl:flex">
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
