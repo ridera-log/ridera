@@ -68,7 +68,7 @@ const Cart: FC = () => {
           <ul className="space-y-4">
             {lines.map(({ product, quantity }) => (
               <li key={product.id} className="flex gap-4 rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
-                <img src={product.image} alt="" className="h-20 w-20 flex-shrink-0 rounded-xl object-cover sm:h-24 sm:w-24" />
+                <img src={product.image} alt="" className="h-20 w-20 flex-shrink-0 rounded-xl bg-white object-contain sm:h-24 sm:w-24" />
                 <div className="min-w-0 flex-1">
                   <h2 className="font-semibold text-gray-900 dark:text-white">{product.name}</h2>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
