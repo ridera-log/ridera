@@ -50,36 +50,45 @@ const Store: FC = () => {
   const visibleProducts = products.filter((product) => product.category === activeCategory)
 
   return (
-    <section className="bg-gray-50 py-12 dark:bg-gray-950 lg:py-20">
+    <section className="bg-gray-50 pb-12 dark:bg-gray-950 lg:pb-20">
+      <h1 className="sr-only">Ridera Store</h1>
+
+      {/* The whole banner is clickable, so its "Explore the Store" button works on every screen size. */}
+      <button
+        type="button"
+        onClick={() => document.getElementById('store-categories')?.scrollIntoView({ behavior: 'smooth' })}
+        aria-label="Explore the Store"
+        className="mx-auto block w-full max-w-[2048px]"
+      >
+        <img
+          src="/store-images/store-hero.jpg"
+          width={2048}
+          height={768}
+          alt="Ridera Store: Discover. Shop. Move. Everything you need for your home, business and next move."
+          className="h-auto w-full"
+        />
+      </button>
+
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl lg:text-5xl">
-            Ridera <span className="text-gradient">Store</span>
-          </h1>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">Everything you need to pack, move and settle in.</p>
-        </div>
+        <h2 id="store-categories" className="mt-8 scroll-mt-24 text-lg font-bold text-gray-900 dark:text-white">Categories</h2>
 
-        <h2 id="store-categories" className="mt-10 text-lg font-bold text-gray-900 dark:text-white">Categories</h2>
-
-        {/* One row that swipes sideways when the screen is too narrow, with the scrollbar hidden. */}
-        <div className="-mx-4 mt-3 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:px-0">
-          <div className="flex w-max gap-3" role="group" aria-labelledby="store-categories">
-            {categories.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={item.id === activeCategory}
-                onClick={() => setActiveCategory(item.id)}
-                className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-                  item.id === activeCategory
-                    ? 'border-primary-950 bg-primary-950 text-white'
-                    : 'border-gray-300 bg-white text-gray-700 hover:border-primary-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300'
-                }`}
-              >
-                {item.name}
-              </button>
-            ))}
-          </div>
+        {/* Two per row on phones, three on tablets, a single row on wide screens. */}
+        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:flex" role="group" aria-labelledby="store-categories">
+          {categories.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={item.id === activeCategory}
+              onClick={() => setActiveCategory(item.id)}
+              className={`rounded-2xl border px-3 py-3 text-sm font-semibold leading-tight transition-colors xl:whitespace-nowrap xl:rounded-full xl:px-4 xl:py-2 ${
+                item.id === activeCategory
+                  ? 'border-primary-950 bg-primary-950 text-white'
+                  : 'border-gray-300 bg-white text-gray-700 hover:border-primary-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300'
+              }`}
+            >
+              {item.name}
+            </button>
+          ))}
         </div>
 
         <h2 className="mt-10 text-2xl font-bold text-gray-900 dark:text-white">{category.name}</h2>

@@ -1,4 +1,4 @@
-export type CategoryId = 'moving-packaging' | 'furniture-home' | 'electronics-appliances' | 'home-lifestyle' | 'business-office'
+export type CategoryId = 'moving-packaging' | 'furniture-home' | 'electronics-appliances' | 'home-lifestyle' | 'business-office' | 'declutter-items'
 
 export interface Category {
   id: CategoryId
@@ -22,6 +22,7 @@ export const categories: Category[] = [
   { id: 'electronics-appliances', name: 'Electronics & Appliances' },
   { id: 'home-lifestyle', name: 'Home & Lifestyle' },
   { id: 'business-office', name: 'Business & Office' },
+  { id: 'declutter-items', name: 'Declutter Items' },
 ]
 
 const image = (id: string) => `/store-images/${id}.jpg`
