@@ -136,7 +136,7 @@ const Hero: FC = () => {
                     </div>
                     <div className="mt-20 grid grid-cols-2 gap-8 border-t py-10 border-white/10 sm:grid-cols-4">
                         <div className="text-center">
-                            <div className="text-3xl font-bold text-white lg:text-4xl">15,000+ </div>
+                            <div className="text-3xl font-bold text-white lg:text-4xl">2,200+ </div>
                             <div className="mt-1 text-sm text-gray-400">Moves & Trips Completed </div>
                         </div>
                         <div className="text-center">
