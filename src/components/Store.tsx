@@ -60,13 +60,17 @@ const Store: FC = () => {
         aria-label="Explore the Store"
         className="mx-auto block w-full max-w-[2048px]"
       >
-        <img
-          src="/store-images/store-hero.jpg"
-          width={2048}
-          height={768}
-          alt="Ridera Store: Discover. Shop. Move. Everything you need for your home, business and next move."
-          className="h-auto w-full"
-        />
+        <picture>
+          {/* Taller artwork for phones so the text stays readable. */}
+          <source media="(max-width: 639px)" srcSet="/store-images/store-hero-mobile.jpg" width={1080} height={1708} />
+          <img
+            src="/store-images/store-hero.jpg"
+            width={2048}
+            height={768}
+            alt="Ridera Store: Discover. Shop. Move. Everything you need for your home, business and next move."
+            className="h-auto w-full"
+          />
+        </picture>
       </button>
 
       <div className="mx-auto max-w-7xl px-4 lg:px-8">

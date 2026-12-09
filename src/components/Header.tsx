@@ -20,8 +20,8 @@ const Header: FC = () => {
 
   const navLinks: NavLink[] = [
     { name: 'Services', href: toHomeSection('#services'), isHash: true },
-    { name: 'Store', href: '/store' },
     { name: 'About Us', href: '/about' },
+    { name: 'Store', href: '/store' },
     { name: 'Earn With Ridera', href: '/earn' },
     { name: 'Community Work', href: '/community' },
     { name: 'Blog', href: '/blog' },
