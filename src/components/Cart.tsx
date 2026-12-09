@@ -1,8 +1,9 @@
-import { FC, FormEvent, useState } from 'react'
+import { FC, FormEvent, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../hooks/useCart'
 import { formatNaira, DELIVERY_FEE } from '../data/products'
 import CartIcon from './CartIcon'
+import { PENDING_ORDER_KEY } from './OrderConfirmation'
 
 const inputClass =
   'w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 transition-all focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-white'
@@ -25,15 +26,46 @@ const Cart: FC = () => {
   const [customer, setCustomer] = useState<Customer>({ fullName: '', email: '', phone: '', address: '' })
   const [notice, setNotice] = useState('')
 
-  function handleCheckout(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  const [paying, setPaying] = useState(false)
 
-    // PAYSTACK: start the payment here using `customer`, `lines` and `total` (includes delivery).
-    // - Paystack amounts are in kobo: total * 100
-    // - Have your backend recalculate the amount (items + delivery) from product ids and verify the
-    //   payment. Prices sent from the browser can be edited by the buyer.
-    // - Call clearCart() only after the backend confirms the payment.
-    setNotice('Online payment is not available yet, so you have not been charged. Call 08136153906 to place your order.')
+  // Re-enable the button if the customer comes back from Paystack with the browser's Back button.
+  useEffect(() => {
+    const reset = () => setPaying(false)
+    window.addEventListener('pageshow', reset)
+    return () => window.removeEventListener('pageshow', reset)
+  }, [])
+
+  async function handleCheckout(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setNotice('')
+    setPaying(true)
+
+    try {
+      // Only ids and quantities are sent. The server works out the amount (see api/checkout.ts).
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customer,
+          items: lines.map(({ product, quantity }) => ({ id: product.id, quantity })),
+        }),
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || !data.url) throw new Error(data.error)
+
+      try {
+        localStorage.setItem(PENDING_ORDER_KEY, data.reference)
+      } catch {
+        // Without storage the cart simply isn't emptied automatically after payment.
+      }
+      window.location.assign(data.url)
+    } catch (error) {
+      setPaying(false)
+      setNotice(
+        (error instanceof Error && error.message) ||
+          'We could not start your payment, so you have not been charged. Call 08136153906 to place your order.',
+      )
+    }
   }
 
   if (lines.length === 0) {
@@ -131,8 +163,8 @@ const Cart: FC = () => {
               </div>
             ))}
 
-            <button type="submit" className="w-full rounded-full bg-accent-500 px-6 py-4 font-semibold text-white shadow-lg transition-colors hover:bg-accent-600">
-              Proceed to payment
+            <button type="submit" disabled={paying} className="w-full rounded-full bg-accent-500 px-6 py-4 font-semibold text-white shadow-lg transition-colors hover:bg-accent-600 disabled:cursor-wait disabled:opacity-60">
+              {paying ? 'Opening Paystack…' : `Pay ${formatNaira(total)}`}
             </button>
             <p role="status" className="text-sm font-medium text-accent-700 dark:text-accent-400">{notice}</p>
           </form>
