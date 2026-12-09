@@ -21,6 +21,7 @@ import SocialLinksPage from './components/SocialLinksPage.tsx'
 import PhoneNumbersPage from './components/PhoneNumbersPage'
 import Store from './components/Store.tsx'
 import Cart from './components/Cart.tsx'
+import OrderConfirmation from './components/OrderConfirmation.tsx'
 import { CartProvider } from './hooks/useCart.tsx'
 
 function MarketingLayout(): React.ReactElement {
@@ -139,6 +140,7 @@ function App(): React.ReactElement {
           <Route path="/community" element={<Community />} />
           <Route path="/store" element={<Store />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/order-confirmation" element={<OrderConfirmation />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPostRoute />} />
         </Route>
