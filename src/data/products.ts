@@ -40,16 +40,16 @@ const item = (id: string, name: string, description: string, price: number, unit
 // Prices are placeholders - confirm them before launch.
 // A category shows "Coming soon" until it has at least one product here.
 export const products: Product[] = [
-  item('medium-carton-box', 'Medium Carton Box', 'Sturdy box for books, kitchenware and everyday items.', 3000, 'Per box'),
-  item('shrink-wrap', 'Shrink Wrap', 'Holds drawers and doors shut and keeps dust off furniture.', 6500, 'Per roll'),
-  item('bubble-wrap', 'Bubble Wrap', 'Cushions glassware, electronics and other fragile items.', 12000, 'Per roll'),
+  item('medium-carton-box', 'Medium Carton Box', 'Sturdy box for books, kitchenware and everyday items.', 3500, 'Per box'),
+  item('shrink-wrap', 'Shrink Wrap', 'Holds drawers and doors shut and keeps dust off furniture.', 8500, 'Per roll'),
+  item('bubble-wrap', 'Bubble Wrap', 'Cushions glassware, electronics and other fragile items.', 40000, 'Per roll'),
   item('foam-sheet', 'Foam Sheet', 'Soft layer that protects surfaces from scratches.', 8000, 'Per roll'),
-  item('brown-packaging-tape', 'Brown Packaging Tape', 'Strong adhesive for sealing cartons.', 1500, 'Per roll'),
-  item('transparent-packaging-tape', 'Transparent Packaging Tape', 'Clear tape that keeps box labels visible.', 1500, 'Per roll'),
-  item('fragile-tape', 'Fragile Tape Roll', 'Printed warning tape so handlers take extra care.', 2000, 'Per roll'),
+  item('brown-packaging-tape', 'Brown Packaging Tape', 'Strong adhesive for sealing cartons.', 7000, 'Per roll'),
+  item('transparent-packaging-tape', 'Transparent Packaging Tape', 'Clear tape that keeps box labels visible.', 7000, 'Per roll'),
+  item('fragile-tape', 'Fragile Tape Roll', 'Printed warning tape so handlers take extra care.', 7000, 'Per roll'),
   item('packing-paper', 'Packing Paper', 'Wraps plates and fills empty space inside boxes.', 5000, 'Per pack'),
-  item('home-moving-starter-kit', 'Home Moving Starter Kit', 'A convenient bundle of essential packing supplies for your home.', 25000, 'Per kit'),
-  item('office-relocation-kit', 'Office Relocation Kit', 'Packing supplies bundled for moving desks, files and equipment.', 45000, 'Per kit'),
+  item('home-moving-starter-kit', 'Home Moving Starter Kit', 'A convenient bundle of essential packing supplies for your home.', 80000, 'Per kit'),
+  item('office-relocation-kit', 'Office Relocation Kit', 'Packing supplies bundled for moving desks, files and equipment.', 100000, 'Per kit'),
 ]
 
 // Flat delivery fee in naira. Placeholder - confirm before launch.

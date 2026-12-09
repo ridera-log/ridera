@@ -10,8 +10,8 @@ const ProductCard: FC<{ product: Product }> = ({ product }) => {
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:border-primary-200 hover:shadow-xl hover:shadow-primary-500/10 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-primary-800">
-      <div className="relative">
-        <img src={product.image} alt={product.name} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+      <div className="relative bg-gray-100 dark:bg-white">
+        <img src={product.image} alt={product.name} loading="lazy" className="aspect-[4/3] w-full object-cover mix-blend-multiply dark:mix-blend-normal" />
         <span aria-live="polite">
           {quantity > 0 && (
             <span className="absolute right-2 top-2 rounded-full bg-green-700 px-2 py-0.5 text-xs font-semibold text-white">
@@ -62,7 +62,7 @@ const Store: FC = () => {
       >
         <picture>
           {/* Taller artwork for phones so the text stays readable. */}
-          <source media="(max-width: 639px)" srcSet="/store-images/store-hero-mobile.jpg" width={1080} height={1708} />
+          <source media="(max-width: 639px)" srcSet="/store-images/store-hero-mobile.jpg" width={1080} height={1387} />
           <img
             src="/store-images/store-hero.jpg"
             width={2048}
