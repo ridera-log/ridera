@@ -8,17 +8,14 @@ interface Slide {
   alt: string
 }
 
-const slides: Slide[] = [
-  {
-    desktop: { src: '/store-images/store-hero.jpg', width: 2048, height: 768 },
-    mobile: { src: '/store-images/store-hero-mobile.jpg', width: 1080, height: 1387 },
-    alt: 'Ridera Store: Discover. Shop. Move. Everything you need for your home, business and next move.',
-  },
-  {
-    desktop: { src: '/store-images/store-hero-2.jpg', width: 1672, height: 941 },
-    alt: 'Ridera Store: Discover. Shop. Move. Moving supplies, furniture, electronics, home and business essentials.',
-  },
-]
+const banner: Slide = {
+  desktop: { src: '/store-images/store-hero-2.jpg', width: 1672, height: 941 },
+  alt: 'Ridera Store: Discover. Shop. Move. Moving supplies, furniture, electronics, home and business essentials.',
+}
+
+// The same banner three times for now. To add the other banners, put the image files in
+// public/store-images/ and replace entries here, e.g. { desktop: { src: '/store-images/my-banner.jpg', width: 1672, height: 941 }, alt: '...' }
+const slides: Slide[] = [banner, banner, banner]
 
 const StoreHero: FC<{ onExplore: () => void }> = ({ onExplore }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true })])
@@ -61,7 +58,7 @@ const StoreHero: FC<{ onExplore: () => void }> = ({ onExplore }) => {
           <div className="flex items-start">
             {slides.map((slide, index) => (
               <div
-                key={slide.desktop.src}
+                key={index}
                 ref={(el) => {
                   slideRefs.current[index] = el
                 }}
