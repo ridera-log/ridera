@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { categories, products, formatNaira, CategoryId, Product } from '../data/products'
 import { useCart } from '../hooks/useCart'
 import CartIcon from './CartIcon'
+import StoreHero from './StoreHero'
 
 const ProductCard: FC<{ product: Product }> = ({ product }) => {
   const { lines, addItem } = useCart()
@@ -53,25 +54,7 @@ const Store: FC = () => {
     <section className="bg-gray-50 pb-12 dark:bg-gray-950 lg:pb-20">
       <h1 className="sr-only">Ridera Store</h1>
 
-      {/* The whole banner is clickable, so its "Explore the Store" button works on every screen size. */}
-      <button
-        type="button"
-        onClick={() => document.getElementById('store-categories')?.scrollIntoView({ behavior: 'smooth' })}
-        aria-label="Explore the Store"
-        className="mx-auto block w-full max-w-[2048px]"
-      >
-        <picture>
-          {/* Taller artwork for phones so the text stays readable. */}
-          <source media="(max-width: 639px)" srcSet="/store-images/store-hero-mobile.jpg" width={1080} height={1387} />
-          <img
-            src="/store-images/store-hero.jpg"
-            width={2048}
-            height={768}
-            alt="Ridera Store: Discover. Shop. Move. Everything you need for your home, business and next move."
-            className="h-auto w-full"
-          />
-        </picture>
-      </button>
+      <StoreHero onExplore={() => document.getElementById('store-categories')?.scrollIntoView({ behavior: 'smooth' })} />
 
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <h2 id="store-categories" className="mt-8 scroll-mt-24 text-lg font-bold text-gray-900 dark:text-white">Categories</h2>
@@ -84,7 +67,7 @@ const Store: FC = () => {
               type="button"
               aria-pressed={item.id === activeCategory}
               onClick={() => setActiveCategory(item.id)}
-              className={`rounded-2xl border px-3 py-3 text-sm font-semibold leading-tight transition-colors xl:whitespace-nowrap xl:rounded-full xl:px-4 xl:py-2 ${
+              className={`whitespace-nowrap rounded-2xl border px-1.5 py-3 text-[clamp(8.5px,2.75vw,14px)] font-semibold leading-tight transition-colors md:px-3 md:text-sm xl:rounded-full xl:px-4 xl:py-2 ${
                 item.id === activeCategory
                   ? 'border-primary-950 bg-primary-950 text-white'
                   : 'border-gray-300 bg-white text-gray-700 hover:border-primary-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300'
